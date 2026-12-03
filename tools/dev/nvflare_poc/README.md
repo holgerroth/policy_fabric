@@ -11,7 +11,7 @@ This example is based on consolidated MLCommons Policy Fabric **`main` at
 and explicit inference Guardian decisions. The former `authorities` branch's
 request-parameter and readiness APIs are not used.
 
-[Design and team schematic](DESIGN.md) · [Validation evidence](VALIDATION.md) ·
+[Current PoC plan](POC_PLAN.md) · [Design and team schematic](DESIGN.md) · [Validation evidence](VALIDATION.md) ·
 [Potential NVFlare core hook](NVFLARE_HOOK_PROPOSAL.md)
 
 For a GPU application workload, see the

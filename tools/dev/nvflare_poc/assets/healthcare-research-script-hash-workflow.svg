@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1360" viewBox="0 0 1600 1360" role="img" aria-labelledby="title desc">
+  <title id="title">Healthcare/research platform × NVFlare × Policy Fabric — general-purpose application approval</title>
+  <desc id="desc">A researcher prepares and freezes a client application ZIP in a workspace within or connected to a healthcare/research platform. An independent review authority issues a ScriptHashCredential for the exact artifact. The platform requests a capability from MLCommons Policy Fabric using that credential. NVFlare distributes the unchanged application and capability. Each site measures its received ZIP and asks a local Guardian to verify the capability and digest before execution. The policy requires only the trusted ScriptHashCredential; the site explicitly configures its trusted review issuer and asset DID. Gray and white identify generic platform and researcher roles, NVIDIA green identifies NVFlare, and blue identifies Policy Fabric. Real credential and Guardian integration validation remains pending.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #26313B; }
+      .title { font-size: 37px; font-weight: 700; letter-spacing: -0.6px; }
+      .subtitle { font-size: 23px; fill: #56616C; }
+      .group-title { font-size: 22px; font-weight: 700; fill: #59636E; }
+      .node-title { font-size: 27px; font-weight: 700; }
+      .body { font-size: 22px; }
+      .small { font-size: 19px; fill: #59636E; }
+      .edge-label { font-size: 20px; fill: #45525F; }
+      .platform-area { fill: #F7F8F9; stroke: #C9CED3; stroke-width: 1.5; }
+      .site-area { fill: #FCFDFB; stroke: #B9C4B0; stroke-width: 1.5; }
+      .platform { fill: #FFFFFF; stroke: #89939D; stroke-width: 2.5; }
+      .flare { fill: #F1F8E6; stroke: #76B900; stroke-width: 2.5; }
+      .fabric { fill: #EAF4FF; stroke: #0072CE; stroke-width: 2.5; }
+      .line { fill: none; stroke: #63717D; stroke-width: 2.7; stroke-linejoin: round; marker-end: url(#arrow); }
+      .blue-line { fill: none; stroke: #0072CE; stroke-width: 2.7; stroke-linejoin: round; marker-end: url(#blue-arrow); }
+      .green-line { fill: none; stroke: #568600; stroke-width: 2.7; stroke-linejoin: round; marker-end: url(#green-arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#63717D"/></marker>
+    <marker id="blue-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#0072CE"/></marker>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#568600"/></marker>
+  </defs>
+
+  <rect width="1600" height="1360" fill="#FFFFFF"/>
+  <text x="50" y="58" class="title">Healthcare/research platform × NVFlare × Policy Fabric</text>
+  <rect x="1320" y="27" width="230" height="43" rx="21" fill="#F1F3F5"/>
+  <text x="1435" y="55" text-anchor="middle" class="small" style="font-weight:700">REFERENCE DESIGN</text>
+  <text x="50" y="100" class="subtitle">Researcher prepares · Review authority approves · Policy Fabric authorizes · NVFlare enforces</text>
+
+  <rect x="50" y="125" width="17" height="17" rx="3" fill="#DDE1E5" stroke="#89939D"/>
+  <text x="77" y="140" class="small">Researcher / platform roles</text>
+  <rect x="350" y="125" width="17" height="17" rx="3" fill="#76B900"/>
+  <text x="377" y="140" class="small">NVFlare</text>
+  <rect x="520" y="125" width="17" height="17" rx="3" fill="#0072CE"/>
+  <text x="547" y="140" class="small">Policy Fabric</text>
+
+  <g transform="translate(0 185)">
+  <!-- Platform and review roles are independent of any specific institution. -->
+  <rect x="50" y="170" width="970" height="400" rx="17" class="platform-area"/>
+  <text x="80" y="207" class="group-title">Platform &amp; review</text>
+  <text x="1140" y="207" class="group-title">Authorization services</text>
+
+  <!-- Preparation and review exchange. -->
+  <path d="M510 280 H660" class="line"/>
+  <text x="585" y="266" text-anchor="middle" class="edge-label">ZIP + digest</text>
+  <path d="M660 355 H510" class="line"/>
+  <text x="585" y="341" text-anchor="middle" class="edge-label">Credential</text>
+
+  <rect x="80" y="235" width="430" height="190" rx="14" class="platform"/>
+  <text x="105" y="275" class="node-title">Healthcare/research platform</text>
+  <text x="105" y="314" class="body">Coordinate review &amp; submission</text>
+  <text x="105" y="346" class="small">Preserve the frozen application ZIP</text>
+  <rect x="105" y="369" width="205" height="32" rx="7" fill="#EAF4FF" stroke="#0072CE"/>
+  <text x="207" y="391" text-anchor="middle" style="font-size:18px;fill:#005B9F">Policy Fabric client</text>
+
+  <rect x="660" y="235" width="330" height="190" rx="14" class="platform"/>
+  <text x="685" y="275" class="node-title">Review authority</text>
+  <text x="685" y="314" class="body">Review the exact ZIP</text>
+  <text x="685" y="348" class="body">Issue ScriptHashCredential</text>
+  <text x="685" y="388" class="small">Trusted issuer via Policy Fabric</text>
+
+  <rect x="1140" y="235" width="380" height="190" rx="14" class="fabric"/>
+  <text x="1165" y="275" class="node-title">Policy Fabric</text>
+  <text x="1165" y="314" class="body">Verify trusted approval</text>
+  <text x="1165" y="348" class="body">Issue capability</text>
+  <text x="1165" y="388" class="small">Requires ScriptHashCredential only</text>
+
+  <!-- The platform requests authorization and receives the capability. -->
+  <path d="M440 425 V475 H1190 V425" class="line"/>
+  <text x="820" y="463" text-anchor="middle" class="edge-label">Present ScriptHashCredential</text>
+  <path d="M1410 425 V535 H310 V425" class="blue-line"/>
+  <text x="850" y="523" text-anchor="middle" class="edge-label">Capability — only if approval is valid and trusted</text>
+
+  <!-- Submission is of the same frozen bytes. -->
+  <rect x="191" y="583" width="295" height="60" rx="5" fill="#FFFFFF"/>
+  <text x="200" y="605" class="edge-label">Submit the same ZIP</text>
+  <text x="200" y="632" class="edge-label">with its capability</text>
+
+  <rect x="50" y="650" width="500" height="220" rx="17" class="platform-area"/>
+  <text x="80" y="682" class="group-title">Platform-operated federation</text>
+  <rect x="80" y="700" width="430" height="145" rx="14" class="flare"/>
+  <text x="105" y="743" class="node-title">NVFlare server</text>
+  <text x="105" y="782" class="body">Distribute frozen ZIP + capability</text>
+  <text x="105" y="817" class="small">Route to the participating sites</text>
+  <path d="M180 425 V625 H65 V772 H80" class="line"/>
+
+  <!-- Each site runs its own local Guardian. -->
+  <rect x="610" y="610" width="940" height="430" rx="17" class="site-area"/>
+  <text x="640" y="648" class="group-title">Each participating site</text>
+  <path d="M510 772 H660" class="line"/>
+  <rect x="522" y="710" width="128" height="55" rx="5" fill="#FFFFFF"/>
+  <text x="585" y="733" text-anchor="middle" class="edge-label">ZIP +</text>
+  <text x="585" y="758" text-anchor="middle" class="edge-label">capability</text>
+
+  <path d="M990 735 H1140" class="line"/>
+  <text x="1065" y="696" text-anchor="middle" class="edge-label">Digest +</text>
+  <text x="1065" y="721" text-anchor="middle" class="edge-label">capability</text>
+  <path d="M1140 805 H990" class="blue-line"/>
+  <text x="1065" y="791" text-anchor="middle" class="edge-label">Allow / deny</text>
+
+  <rect x="660" y="685" width="330" height="160" rx="14" class="flare"/>
+  <text x="685" y="727" class="node-title">NVFlare client</text>
+  <text x="685" y="767" class="body">Measure received ZIP</text>
+  <text x="685" y="803" class="body">Enforce the decision</text>
+
+  <rect x="1140" y="685" width="380" height="160" rx="14" class="fabric"/>
+  <text x="1165" y="727" class="node-title">Local Guardian</text>
+  <text x="1165" y="767" class="body">Validate capability</text>
+  <text x="1165" y="803" class="body">Match approved ZIP digest</text>
+
+  <!-- NVFlare enforces both outcomes. -->
+  <path d="M750 845 V933" class="green-line"/>
+  <text x="770" y="880" class="small">Allow +</text>
+  <text x="770" y="905" class="small">NVFlare checks</text>
+  <path d="M930 845 V875 H1320 V933" class="green-line"/>
+  <text x="1120" y="863" text-anchor="middle" class="small">Deny / error</text>
+
+  <rect x="660" y="935" width="330" height="78" rx="12" class="flare"/>
+  <text x="825" y="967" text-anchor="middle" style="font-size:24px;font-weight:700">Run approved application</text>
+  <text x="825" y="995" text-anchor="middle" class="small">Data stays at the site</text>
+  <rect x="1140" y="935" width="380" height="78" rx="12" fill="#FFFFFF" stroke="#76B900" stroke-width="2.5"/>
+  <text x="1330" y="981" text-anchor="middle" style="font-size:24px;font-weight:700">Block execution</text>
+
+  <rect x="50" y="1070" width="1500" height="52" rx="10" fill="#F4F5F6"/>
+  <text x="75" y="1103" class="body">Site setup: configure a trusted review issuer · set the data asset DID · run a local Guardian</text>
+  <text x="50" y="1155" class="small">Reference design · Real credential / Guardian integration validation remains pending</text>
+  </g>
+
+  <!-- Separate preparation role; workspace location does not grant approval authority. -->
+  <rect x="50" y="170" width="970" height="135" rx="17" class="platform"/>
+  <g fill="none" stroke="#63717D" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+    <circle cx="99" cy="208" r="12"/>
+    <path d="M79 242 V237 C79 217 119 217 119 237 V242"/>
+  </g>
+  <text x="140" y="217" class="node-title">1. Researcher</text>
+  <text x="140" y="252" class="body">Prepare &amp; freeze client application ZIP</text>
+  <text x="140" y="282" class="small">Workspace in or connected to the platform</text>
+  <rect x="780" y="202" width="210" height="34" rx="7" fill="#F1F8E6" stroke="#76B900"/>
+  <text x="885" y="225" text-anchor="middle" style="font-size:19px;fill:#426A00">NVFlare Recipe</text>
+  <path d="M450 305 V420" class="line"/>
+  <text x="470" y="342" class="edge-label">ZIP + digest</text>
+</svg>

@@ -6,6 +6,9 @@ Capability issuance uses role credentials; the former `authorities` branch's
 request-digest and readiness APIs are not part of this version.
 NVFlare: **2.9.0** for the original CPU demo; **2.9.1** for MONAI/H100 validation.
 
+For the minimal trusted `ScriptHashCredential` workflow, reference deployment
+and remaining validation steps, see the separate [current PoC plan](POC_PLAN.md).
+
 ## Overview
 
 **Policy Fabric approves an application; each NVFlare site checks that it received
